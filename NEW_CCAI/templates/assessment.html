@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Career Assessments - Career Advancement Interface{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Career Assessments</h1>
+        <p class="lead">Discover your strengths, interests, and values to make informed career decisions.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 assessment-card">
+            <div class="card-body">
+                <h5 class="card-title">Skills Assessment</h5>
+                <p class="card-text">Identify your technical and soft skills to understand your strengths and areas for improvement.</p>
+                <a href="{{ url_for('take_assessment', assessment_type='skills') }}" class="btn btn-primary">Take Assessment</a>
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Estimated time: 10 minutes</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 assessment-card">
+            <div class="card-body">
+                <h5 class="card-title">Interests Assessment</h5>
+                <p class="card-text">Explore your career interests to find roles and industries that align with your passions.</p>
+                <a href="{{ url_for('take_assessment', assessment_type='interests') }}" class="btn btn-primary">Take Assessment</a>
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Estimated time: 15 minutes</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 assessment-card">
+            <div class="card-body">
+                <h5 class="card-title">Values Assessment</h5>
+                <p class="card-text">Clarify your workplace values to find organizations that match your personal priorities.</p>
+                <a href="{{ url_for('take_assessment', assessment_type='values') }}" class="btn btn-primary">Take Assessment</a>
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Estimated time: 12 minutes</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Your Assessment Results</h2>
+        {% if assessments %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Assessment Type</th>
+                            <th>Date Completed</th>
+                            <th>Results</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assessment in assessments %}
+                        <tr>
+                            <td>{{ assessment.assessment_type|capitalize }}</td>
+                            <td>{{ assessment.completed_at.strftime('%b %d, %Y') }}</td>
+                            <td>
+                                {% if assessment.assessment_type == 'skills' %}
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#result-{{ assessment.id }}">
+                                        View Skills Results
+                                    </button>
+                                {% elif assessment.assessment_type == 'interests' %}
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#result-{{ assessment.id }}">
+                                        View Interests Results
+                                    </button>
+                                {% elif assessment.assessment_type == 'values' %}
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#result-{{ assessment.id }}">
+                                        View Values Results
+                                    </button>
+                                {% endif %}
+                                <div class="collapse" id="result-{{ assessment.id }}">
+                                    <div class="card card-body mt-2">
+                                        {% set results = assessment.results|replace('{', '')|replace('}', '')|replace("'", '')|split(',') %}
+                                        {% for result in results %}
+                                            {% set key_value = result.split(':') %}
+                                            {% if key_value|length > 1 %}
+                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                                    <span>{{ key_value[0].strip() }}</span>
+                                                    <span class="badge {% if key_value[1].strip() == 'Expert' or key_value[1].strip() == 'Very interested' or key_value[1].strip() == 'Very important' %}bg-success{% elif key_value[1].strip() == 'Intermediate' or key_value[1].strip() == 'Somewhat interested' or key_value[1].strip() == 'Somewhat important' %}bg-warning{% else %}bg-danger{% endif %}">
+                                                        {{ key_value[1].strip() }}
+                                                    </span>
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('take_assessment', assessment_type=assessment.assessment_type) }}" class="btn btn-sm btn-outline-secondary">Retake</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>You haven't taken any assessments yet. Start by selecting one of the assessments above!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Assessment Benefits</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="feature-icon mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-lightbulb" viewBox="0 0 16 16">
+                                <path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1z"/>
+                            </svg>
+                        </div>
+                        <h5>Self-Awareness</h5>
+                        <p>Gain insights into your skills, interests, and values to better understand yourself.</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="feature-icon mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-compass" viewBox="0 0 16 16">
+                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/>
+                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z"/>
+                            </svg>
+                        </div>
+                        <h5>Career Direction</h5>
+                        <p>Find clarity on your professional path based on your unique profile and preferences.</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="feature-icon mx-auto mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-graph-up" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M0 0h1v15h15v1H0V0Zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07Z"/>
+                            </svg>
+                        </div>
+                        <h5>Growth Planning</h5>
+                        <p>Identify gaps and create targeted development plans to achieve your career goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Recommended Career Resources</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="{{ url_for('resources', category='skill_development') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Skill Development Resources</h5>
+                            <small class="text-muted">12 resources</small>
+                        </div>
+                        <p class="mb-1">Access courses, tutorials, and articles to develop your professional skills.</p>
+                    </a>
+                    <a href="{{ url_for('resources', category='career_exploration') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Career Exploration Tools</h5>
+                            <small class="text-muted">8 tools</small>
+                        </div>
+                        <p class="mb-1">Discover career paths aligned with your interests and values.</p>
+                    </a>
+                    <a href="{{ url_for('resources', category='professional_development') }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Professional Development Plans</h5>
+                            <small class="text-muted">5 templates</small>
+                        </div>
+                        <p class="mb-1">Create structured plans to advance your career based on assessment results.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

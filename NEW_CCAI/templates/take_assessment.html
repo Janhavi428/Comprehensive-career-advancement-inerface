@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3>{{ assessment_type|capitalize }} Assessment</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('submit_assessment', assessment_type=assessment_type) }}" method="POST">
+                        {% for question in questions %}
+                        <div class="question-container mb-4">
+                            <p class="question-text"><strong>{{ loop.index }}. {{ question.question }}</strong></p>
+                            
+                            {% if question.type == 'single_choice' %}
+                                <div class="options-container">
+                                    {% for option in question.options %}
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" 
+                                            id="q{{ question.id }}_option{{ loop.index }}" value="{{ option }}" required>
+                                        <label class="form-check-label" for="q{{ question.id }}_option{{ loop.index }}">
+                                            {{ option }}
+                                        </label>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            {% elif question.type == 'multiple_choice' %}
+                                <div class="options-container">
+                                    {% for option in question.options %}
+                                    <div class="form-check">
+                                        <input class="form-check-input multiple-choice" type="checkbox" 
+                                            name="q{{ question.id }}_option{{ loop.index }}" 
+                                            id="q{{ question.id }}_option{{ loop.index }}" 
+                                            value="{{ option }}" 
+                                            data-question-id="{{ question.id }}">
+                                        <label class="form-check-label" for="q{{ question.id }}_option{{ loop.index }}">
+                                            {{ option }}
+                                        </label>
+                                    </div>
+                                    {% endfor %}
+                                    <input type="hidden" name="question_{{ question.id }}" id="question_{{ question.id }}_values">
+                                </div>
+                            {% endif %}
+                        </div>
+                        <hr>
+                        {% endfor %}
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary">Submit Assessment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Handle multiple choice questions
+    document.addEventListener('DOMContentLoaded', function() {
+        // For each question, we need to gather all checked options
+        document.querySelectorAll('.multiple-choice').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const questionId = this.getAttribute('data-question-id');
+                const hiddenInput = document.getElementById(`question_${questionId}_values`);
+                
+                // Gather all checked values for this question
+                const checkedOptions = document.querySelectorAll(`input[data-question-id="${questionId}"]:checked`);
+                const values = Array.from(checkedOptions).map(el => el.value);
+                
+                // Set the hidden input value
+                hiddenInput.value = values.join(',');
+            });
+        });
+        
+        // Initialize hidden fields
+        document.querySelectorAll('.multiple-choice').forEach(checkbox => {
+            const questionId = checkbox.getAttribute('data-question-id');
+            const hiddenInput = document.getElementById(`question_${questionId}_values`);
+            
+            if (hiddenInput && !hiddenInput.value) {
+                hiddenInput.value = '';
+            }
+        });
+        
+        // Add a submit event listener to form
+        document.querySelector('form').addEventListener('submit', function(e) {
+            // For each multiple choice question, make sure the hidden field has a value (even if empty)
+            document.querySelectorAll('input[type="hidden"]').forEach(hiddenInput => {
+                if (hiddenInput.name.startsWith('question_') && !hiddenInput.value) {
+                    hiddenInput.value = ''; // Ensure an empty string rather than undefined
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

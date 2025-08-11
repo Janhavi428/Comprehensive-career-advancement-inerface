@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for {{ job.title }} - Career Advancement Interface{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('job_search') }}">Job Search</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Apply</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h2 class="card-title mb-0">Apply for {{ job.title }}</h2>
+        </div>
+        <div class="card-body">
+            <h5 class="card-subtitle mb-3 text-muted">{{ job.company }} - {{ job.location }}</h5>
+            
+            <form action="{{ url_for('apply_job', job_id=job.id) }}" method="POST" enctype="multipart/form-data">
+                <div class="mb-4">
+                    <h4>Personal Information</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="first_name" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ current_user.first_name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="last_name" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ current_user.last_name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ current_user.email }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="e.g., +1 123-456-7890" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h4>Resume/CV</h4>
+                    <div class="mb-3">
+                        <label for="resume" class="form-label">Upload Resume/CV (PDF, DOC, DOCX)</label>
+                        <input class="form-control" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h4>Cover Letter</h4>
+                    <div class="mb-3">
+                        <label for="cover_letter" class="form-label">Cover Letter (Optional)</label>
+                        <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5" placeholder="Explain why you're a good fit for this position..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h4>Additional Questions</h4>
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">How many years of relevant experience do you have?</label>
+                        <select class="form-select" id="experience" name="experience" required>
+                            <option value="" selected disabled>Select years of experience</option>
+                            <option value="0-1">0-1 years</option>
+                            <option value="1-3">1-3 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="5-10">5-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="availability" class="form-label">When can you start if selected?</label>
+                        <input type="text" class="form-control" id="availability" name="availability" placeholder="e.g., Immediately, 2 weeks notice, etc." required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="salary" class="form-label">Expected salary range</label>
+                        <input type="text" class="form-control" id="salary" name="salary" placeholder="e.g., $80,000 - $100,000" required>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms_consent" name="terms_consent" required>
+                        <label class="form-check-label" for="terms_consent">
+                            I consent to the processing of my personal data in accordance with the privacy policy.
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

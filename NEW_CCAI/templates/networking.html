@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}Networking - Career Advancement Interface{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">Networking</h1>
+        <p class="lead">Connect with industry professionals, mentors, and peers to expand your professional network.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h3>Your Connections</h3>
+            <a href="{{ url_for('add_connection') }}" class="btn btn-primary">Add New Connection</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search connections...">
+                            <button class="btn btn-primary" type="button">Search</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option selected>All Connections</option>
+                            <option value="1">Industry Professionals</option>
+                            <option value="2">Mentors</option>
+                            <option value="3">Peers</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% if connections %}
+        {% for connection in connections %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ connection.connection_name }}</h5>
+                    <p class="card-text mb-2">{{ connection.position }} at {{ connection.company }}</p>
+                    <div class="mb-3">
+                        <span class="text-muted"><i class="bi bi-envelope"></i> {{ connection.email }}</span><br>
+                        {% if connection.phone %}
+                        <span class="text-muted"><i class="bi bi-telephone"></i> {{ connection.phone }}</span>
+                        {% endif %}
+                    </div>
+                    {% if connection.notes %}
+                    <p class="card-text"><small class="text-muted">Notes: {{ connection.notes }}</small></p>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-white">
+                    <div class="btn-group w-100">
+                        <button class="btn btn-outline-primary">Send Message</button>
+                        <button class="btn btn-outline-secondary">Edit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                You don't have any connections yet. Start building your network by adding connections.
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Upcoming Networking Events</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Tech Industry Networking Mixer</h5>
+                            <small>March 15, 2025</small>
+                        </div>
+                        <p class="mb-1">Connect with professionals in the tech industry over drinks and appetizers.</p>
+                        <small>Location: Tech Hub, 123 Main St, Virtual Option Available</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Women in Leadership Panel</h5>
+                            <small>March 22, 2025</small>
+                        </div>
+                        <p class="mb-1">Hear from successful women leaders and network with attendees afterward.</p>
+                        <small>Location: Virtual</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Career Fair: Technology and Finance</h5>
+                            <small>April 5, 2025</small>
+                        </div>
+                        <p class="mb-1">Meet representatives from leading tech and finance companies hiring now.</p>
+                        <small>Location: Downtown Convention Center, 555 Business Ave</small>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer text-end">
+                <a href="{{ url_for('all_events') }}" class="btn btn-outline-primary">View All Events</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Networking Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <strong>Prepare your elevator pitch</strong> - A concise introduction about yourself and your goals.
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <strong>Ask thoughtful questions</strong> - Show genuine interest in the other person.
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <strong>Follow up promptly</strong> - Send a personalized message within 24-48 hours.
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <strong>Offer value</strong> - Think about how you can help others, not just what you can gain.
+                    </li>
+                </ul>
+                <a href="{{ url_for('networking_resources') }}" class="btn btn-outline-primary mt-2">More Networking Tips</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Connection Reminders</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Follow up with Sarah Johnson</h6>
+                            <small class="text-danger">Overdue (3 days)</small>
+                        </div>
+                        <small>Send thank you email after introduction meeting</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Connect with David Chen on LinkedIn</h6>
+                            <small class="text-warning">Due today</small>
+                        </div>
+                        <small>Send connection request with personalized message</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Schedule coffee chat with Michael Brown</h6>
+                            <small>Due in 2 days</small>
+                        </div>
+                        <small>Follow up on offer to discuss industry trends</small>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer text-end">
+                <a href="{{ url_for('manage_reminders') }}" class="btn btn-outline-secondary">Manage Reminders</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

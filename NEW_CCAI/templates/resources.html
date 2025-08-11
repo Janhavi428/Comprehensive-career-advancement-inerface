@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Career Resources: {{ category|capitalize }}</h1>
+    
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-4">
+                <a href="{{ url_for('resources', category='resume') }}" class="list-group-item list-group-item-action {% if category == 'resume' %}active{% endif %}">Resume Tips</a>
+                <a href="{{ url_for('resources', category='interview') }}" class="list-group-item list-group-item-action {% if category == 'interview' %}active{% endif %}">Interview Preparation</a>
+                <a href="{{ url_for('resources', category='skills') }}" class="list-group-item list-group-item-action {% if category == 'skills' %}active{% endif %}">Skill Development</a>
+                <a href="{{ url_for('resources', category='networking') }}" class="list-group-item list-group-item-action {% if category == 'networking' %}active{% endif %}">Networking</a>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {% if category == 'resume' %}
+                        <h2>Resume Writing Tips</h2>
+                        <p>Here are some essential tips to make your resume stand out:</p>
+                        <ul>
+                            <li><strong>Tailor your resume</strong> for each job application</li>
+                            <li><strong>Quantify your achievements</strong> with specific numbers and results</li>
+                            <li>Use <strong>action verbs</strong> to describe your experience</li>
+                            <li>Keep your resume <strong>concise and focused</strong>, ideally 1-2 pages</li>
+                            <li>Ensure your resume is <strong>error-free</strong> with proper formatting</li>
+                        </ul>
+                        
+                        <h3 class="mt-4">Resume Sections</h3>
+                        <p>A complete resume typically includes these sections:</p>
+                        <ol>
+                            <li><strong>Contact Information:</strong> Name, phone, email, LinkedIn</li>
+                            <li><strong>Professional Summary:</strong> Brief overview of your skills and experience</li>
+                            <li><strong>Work Experience:</strong> Detailed work history with accomplishments</li>
+                            <li><strong>Education:</strong> Degrees, certifications, relevant coursework</li>
+                            <li><strong>Skills:</strong> Technical and soft skills relevant to the job</li>
+                            <li><strong>Additional Sections:</strong> Projects, volunteer work, languages, etc.</li>
+                        </ol>
+                    
+                    {% elif category == 'interview' %}
+                        <h2>Interview Preparation Guide</h2>
+                        <p>Prepare for your interviews with these key strategies:</p>
+                        
+                        <h3>Before the Interview</h3>
+                        <ul>
+                            <li>Research the company, its culture, and recent news</li>
+                            <li>Review the job description and match your experience to requirements</li>
+                            <li>Prepare answers for common interview questions</li>
+                            <li>Prepare thoughtful questions to ask the interviewer</li>
+                            <li>Practice your responses with mock interviews</li>
+                        </ul>
+                        
+                        <h3 class="mt-3">During the Interview</h3>
+                        <ul>
+                            <li>Arrive 10-15 minutes early or set up your virtual space in advance</li>
+                            <li>Use the STAR method for behavioral questions (Situation, Task, Action, Result)</li>
+                            <li>Show enthusiasm and positive body language</li>
+                            <li>Listen actively and ask clarifying questions if needed</li>
+                            <li>Highlight your achievements with specific examples</li>
+                        </ul>
+                        
+                        <h3 class="mt-3">After the Interview</h3>
+                        <ul>
+                            <li>Send a thank-you email within 24 hours</li>
+                            <li>Reflect on your performance and note areas for improvement</li>
+                            <li>Follow up if you haven't heard back after one week</li>
+                        </ul>
+                    
+                    {% elif category == 'skills' %}
+                        <h2>Skill Development Resources</h2>
+                        <p>Enhance your skills with these resources and strategies:</p>
+                        
+                        <h3>Technical Skills</h3>
+                        <ul>
+                            <li><strong>Online Learning Platforms:</strong> Coursera, Udemy, LinkedIn Learning</li>
+                            <li><strong>Coding Practice:</strong> LeetCode, HackerRank, CodeSignal</li>
+                            <li><strong>Open Source Projects:</strong> Contribute to GitHub repositories</li>
+                            <li><strong>Certifications:</strong> Industry-recognized credentials</li>
+                        </ul>
+                        
+                        <h3 class="mt-3">Soft Skills</h3>
+                        <ul>
+                            <li><strong>Communication:</strong> Join Toastmasters, practice presentations</li>
+                            <li><strong>Leadership:</strong> Volunteer for team projects, mentor others</li>
+                            <li><strong>Problem-solving:</strong> Work on case studies, solve puzzles</li>
+                            <li><strong>Time Management:</strong> Use productivity techniques like Pomodoro</li>
+                        </ul>
+                        
+                        <h3 class="mt-3">Learning Strategies</h3>
+                        <ul>
+                            <li>Set SMART goals (Specific, Measurable, Achievable, Relevant, Time-bound)</li>
+                            <li>Use the 20/80 rule - focus on the 20% of skills that deliver 80% of results</li>
+                            <li>Apply what you learn through projects and practical applications</li>
+                            <li>Seek feedback from mentors and peers</li>
+                        </ul>
+                    
+                    {% elif category == 'networking' %}
+                        <h2>Networking Strategies</h2>
+                        <p>Build and leverage your professional network with these approaches:</p>
+                        
+                        <h3>Online Networking</h3>
+                        <ul>
+                            <li><strong>LinkedIn:</strong> Optimize your profile, engage with content, join groups</li>
+                            <li><strong>Twitter/X:</strong> Follow industry leaders and participate in discussions</li>
+                            <li><strong>Professional Communities:</strong> Join platforms like Slack or Discord groups</li>
+                            <li><strong>Virtual Events:</strong> Attend webinars, online conferences, and meetups</li>
+                        </ul>
+                        
+                        <h3 class="mt-3">In-Person Networking</h3>
+                        <ul>
+                            <li><strong>Industry Conferences:</strong> Attend and participate in discussions</li>
+                            <li><strong>Meetups:</strong> Join local professional groups in your field</li>
+                            <li><strong>Alumni Networks:</strong> Connect with people from your school</li>
+                            <li><strong>Informational Interviews:</strong> Reach out to professionals in your field</li>
+                        </ul>
+                        
+                        <h3 class="mt-3">Networking Etiquette</h3>
+                        <ul>
+                            <li>Focus on building relationships, not just asking for favors</li>
+                            <li>Follow up with new connections within 48 hours</li>
+                            <li>Offer help and value before asking for assistance</li>
+                            <li>Express gratitude when someone helps you</li>
+                            <li>Maintain regular contact with your network</li>
+                        </ul>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <p>Please select a resource category from the sidebar.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

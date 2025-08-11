@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Welcome, {{ current_user.first_name }}!</h1>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Your Profile</h5>
+                    <p class="card-text">Complete your profile to increase your chances of finding the right job.</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                    </div>
+                    <a href="{{ url_for('update_profile') }}" class="btn btn-primary">Update Profile</a>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Your Skills</h5>
+                    {% if current_user.skills %}
+                        <div class="mb-3">
+                            {% for skill in current_user.skills|split %}
+                                <span class="badge bg-primary me-1 mb-1">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>No skills added yet.</p>
+                    {% endif %}
+                    <a href="{{ url_for('update_profile') }}" class="btn btn-outline-primary btn-sm">Update Skills</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Your Applications</h5>
+                    {% if current_user.applications %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Job Title</th>
+                                        <th>Company</th>
+                                        <th>Applied Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for application in current_user.applications %}
+                                    <tr>
+                                        <td>{{ application.job.title }}</td>
+                                        <td>{{ application.job.company }}</td>
+                                        <td>{{ application.applied_at.strftime('%Y-%m-%d') }}</td>
+                                        <td><span class="badge {% if application.status == 'Applied' %}bg-primary{% elif application.status == 'Interviewing' %}bg-warning{% elif application.status == 'Offered' %}bg-success{% else %}bg-info{% endif %}">{{ application.status }}</span></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p>No applications yet.</p>
+                    {% endif %}
+                    <a href="{{ url_for('user_applications') }}" class="btn btn-outline-primary">View All Applications</a>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Assessment Results</h5>
+                    {% if current_user.assessments %}
+                        <div class="row">
+                            {% for assessment in current_user.assessments[:2] %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-capitalize">{{ assessment.assessment_type }} Assessment</h6>
+                                        <p class="small text-muted">Completed on {{ assessment.completed_at.strftime('%Y-%m-%d') }}</p>
+                                        <a href="{{ url_for('assessment_result', assessment_id=assessment.id) }}" class="btn btn-sm btn-outline-primary">View Results</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>No assessments completed yet.</p>
+                    {% endif %}
+                    <a href="{{ url_for('assessment') }}" class="btn btn-outline-primary">Take Assessments</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Recommended Jobs</h5>
+            <div class="row">
+                {% for job_id, job in jobs.items() %}
+                    {% if loop.index <= 3 %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ job.title }}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">{{ job.company }}</h6>
+                                <p class="card-text small">{{ job.location }}</p>
+                                <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('job_search') }}" class="btn btn-outline-primary mt-3">View All Jobs</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

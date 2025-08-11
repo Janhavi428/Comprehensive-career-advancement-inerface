@@ -1,0 +1,201 @@
+/* Main CSS for Career Advancement Interface */
+
+:root {
+  --primary-color: #4285f4;
+  --secondary-color: #34a853;
+  --accent-color: #fbbc05;
+  --danger-color: #ea4335;
+  --dark-color: #202124;
+  --light-color: #f8f9fa;
+  --gray-color: #dadce0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+
+/* Custom navbar styling */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* Dashboard cards */
+.dashboard-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card .card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+/* Assessment styles */
+.assessment-badge {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem;
+  background-color: var(--light-color);
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.skills-badge {
+  border-left: 4px solid var(--primary-color);
+}
+
+.interests-badge {
+  border-left: 4px solid var(--secondary-color);
+}
+
+.values-badge {
+  border-left: 4px solid var(--accent-color);
+}
+
+/* Job listing styles */
+.job-card {
+  border-left: 4px solid var(--primary-color);
+  transition: transform 0.2s;
+}
+
+.job-card:hover {
+  transform: translateX(5px);
+}
+
+.job-location {
+  color: var(--dark-color);
+  font-size: 0.9rem;
+}
+
+.job-company {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.salary-range {
+  background-color: var(--light-color);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+/* Learning resources styling */
+.course-card {
+  height: 100%;
+  transition: transform 0.3s;
+}
+
+.course-card:hover {
+  transform: scale(1.03);
+}
+
+.course-level {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.level-beginner {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.level-intermediate {
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+.level-advanced {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* Profile page styling */
+.profile-header {
+  background-color: var(--light-color);
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+}
+
+.profile-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--light-color);
+  border-radius: 20px;
+  margin: 0.25rem;
+  font-size: 0.9rem;
+}
+
+/* Form styling */
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+/* Networking styles */
+.connection-card {
+  transition: transform 0.2s;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.connection-card:hover {
+  transform: translateX(5px);
+}
+
+/* Custom footer */
+footer {
+  margin-top: auto;
+  background-color: var(--light-color);
+  color: var(--dark-color);
+  padding: 1.5rem 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-card {
+    margin-bottom: 1.5rem;
+  }
+  
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+}

@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Search - Career Advancement Interface{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Job Search</h1>
+        <p class="lead">Find and apply to job opportunities aligned with your skills and career goals.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form action="{{ url_for('job_search') }}" method="GET">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" name="keyword" class="form-control" placeholder="Keywords (e.g., job title, skills)" value="{{ request.args.get('keyword', '') }}">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" name="location" class="form-control" placeholder="Location" value="{{ request.args.get('location', '') }}">
+                        </div>
+                        <div class="col-md-3">
+                            <select name="job_type" class="form-select">
+                                <option value="">All Job Types</option>
+                                <option value="Full-time" {% if request.args.get('job_type') == 'Full-time' %}selected{% endif %}>Full-time</option>
+                                <option value="Part-time" {% if request.args.get('job_type') == 'Part-time' %}selected{% endif %}>Part-time</option>
+                                <option value="Contract" {% if request.args.get('job_type') == 'Contract' %}selected{% endif %}>Contract</option>
+                                <option value="Remote" {% if request.args.get('job_type') == 'Remote' %}selected{% endif %}>Remote</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">Search</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Filter Results</h5>
+            </div>
+            <div class="card-body">
+                <h6>Salary Range</h6>
+                <div class="mb-3">
+                    <select class="form-select">
+                        <option selected>Any salary</option>
+                        <option>$30,000 - $50,000</option>
+                        <option>$50,000 - $70,000</option>
+                        <option>$70,000 - $90,000</option>
+                        <option>$90,000+</option>
+                    </select>
+                </div>
+                
+                <h6>Experience Level</h6>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="entry-level">
+                        <label class="form-check-label" for="entry-level">
+                            Entry Level
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="mid-level">
+                        <label class="form-check-label" for="mid-level">
+                            Mid Level
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="senior-level">
+                        <label class="form-check-label" for="senior-level">
+                            Senior Level
+                        </label>
+                    </div>
+                </div>
+                
+                <h6>Posted Date</h6>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="posted" id="last-24">
+                        <label class="form-check-label" for="last-24">
+                            Last 24 hours
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="posted" id="last-week">
+                        <label class="form-check-label" for="last-week">
+                            Last week
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="posted" id="last-month">
+                        <label class="form-check-label" for="last-month">
+                            Last month
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="posted" id="any-time" checked>
+                        <label class="form-check-label" for="any-time">
+                            Any time
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline-primary w-100">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <h4>{{ jobs|length }} Job Opportunities</h4>
+        
+        {% if jobs %}
+            {% for job in jobs %}
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="card-title"><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ job.company }}</h6>
+                            <p class="card-text mb-1">
+                                <i class="bi bi-geo-alt"></i> {{ job.location }}
+                                {% if job.job_type %}
+                                <span class="ms-3"><i class="bi bi-briefcase"></i> {{ job.job_type }}</span>
+                                {% endif %}
+                                {% if job.salary_range %}
+                                <span class="ms-3"><i class="bi bi-cash"></i> {{ job.salary_range }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary">New</span>
+                        </div>
+                    </div>
+                    
+                    <p class="card-text mt-3">{{ job.description|truncate(150) }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted">Posted {{ job.posted_at.strftime('%b %d, %Y') }}</small>
+                        <div>
+                            <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-outline-primary btn-sm">View Details</a>
+                            <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn btn-primary btn-sm">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <nav aria-label="Job search pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        {% else %}
+            <div class="alert alert-info">
+                <p>No jobs found matching your criteria. Try adjusting your search parameters.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Job Search Success Tips</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-file-earmark-text fs-2 text-primary"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Tailor Your Resume</h5>
+                                <p>Customize your resume for each application by highlighting relevant skills and experiences.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-search fs-2 text-primary"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Research Companies</h5>
+                                <p>Learn about company culture, values, and recent achievements before applying or interviewing.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-people fs-2 text-primary"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Leverage Your Network</h5>
+                                <p>Connect with current or former employees to gain insights and referrals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

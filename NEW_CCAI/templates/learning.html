@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Resources - Career Advancement Interface{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">Learning Resources</h1>
+        <p class="lead">Enhance your skills and knowledge with our curated learning resources.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search courses...">
+                            <button class="btn btn-primary" type="button">Search</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option selected>All Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Business">Business</option>
+                            <option value="Creative">Creative</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="courses-tab" data-bs-toggle="tab" data-bs-target="#courses" type="button" role="tab" aria-controls="courses" aria-selected="true">Courses</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="webinars-tab" data-bs-toggle="tab" data-bs-target="#webinars" type="button" role="tab" aria-controls="webinars" aria-selected="false">Webinars</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="workshops-tab" data-bs-toggle="tab" data-bs-target="#workshops" type="button" role="tab" aria-controls="workshops" aria-selected="false">Workshops</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="my-learning-tab" data-bs-toggle="tab" data-bs-target="#my-learning" type="button" role="tab" aria-controls="my-learning" aria-selected="false">My Learning</button>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="courses" role="tabpanel" aria-labelledby="courses-tab">
+        <div class="row">
+            {% if courses %}
+                {% for course in courses %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">{{ course.category }}</span>
+                            <h5 class="card-title">{{ course.title }}</h5>
+                            <p class="card-text">{{ course.description }}</p>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">Duration: {{ course.duration }}</small>
+                                <small class="text-muted">Level: {{ course.level }}</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <div class="d-grid gap-2">
+                                <a href="{{ course.url }}" class="btn btn-primary">Enroll Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-md-12">
+                    <div class="alert alert-info">No courses available at the moment.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="tab-pane fade" id="webinars" role="tabpanel" aria-labelledby="webinars-tab">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Upcoming</span>
+                        <h5 class="card-title">Mastering Technical Interviews</h5>
+                        <p class="card-text">Learn strategies to excel in technical interviews for software development roles.</p>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">Date: March 15, 2025</small>
+                            <small class="text-muted">Duration: 1 hour</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Upcoming</span>
+                        <h5 class="card-title">Building Your Personal Brand</h5>
+                        <p class="card-text">Discover strategies to develop and promote your personal brand in the job market.</p>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">Date: March 20, 2025</small>
+                            <small class="text-muted">Duration: 1.5 hours</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">Recorded</span>
+                        <h5 class="card-title">Negotiating Job Offers</h5>
+                        <p class="card-text">Learn effective techniques for negotiating salary and benefits in job offers.</p>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">Recorded: Feb 25, 2025</small>
+                            <small class="text-muted">Duration: 1 hour</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-primary">Watch Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="workshops" role="tabpanel" aria-labelledby="workshops-tab">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">In-Person</span>
+                        <h5 class="card-title">Resume Building Workshop</h5>
+                        <p class="card-text">Hands-on workshop to craft a compelling resume that stands out to employers.</p>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">Date: March 18, 2025</small>
+                            <small class="text-muted">Duration: 3 hours</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-info mb-2">Virtual</span>
+                        <h5 class="card-title">Portfolio Development</h5>
+                        <p class="card-text">Learn how to create an impressive portfolio to showcase your work to potential employers.</p>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">Date: March 25, 2025</small>
+                            <small class="text-muted">Duration: 2 hours</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="my-learning" role="tabpanel" aria-labelledby="my-learning-tab">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    You haven't enrolled in any courses yet. Browse our courses and start learning today!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Learning Path Recommendations</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Web Development Path</h5>
+                                <p class="card-text">Master HTML, CSS, JavaScript, and frameworks like React or Angular.</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">View Path</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Data Science Path</h5>
+                                <p class="card-text">Learn Python, SQL, data analysis, machine learning, and visualization.</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">View Path</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Business Management Path</h5>
+                                <p class="card-text">Develop skills in leadership, finance, marketing, and project management.</p>
+                                <a href="#" class="btn btn-sm btn-outline-primary">View Path</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

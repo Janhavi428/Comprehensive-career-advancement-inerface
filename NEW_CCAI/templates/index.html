@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="">
+        <meta name="author" content="">
+
+        <title>Seize!! Opportunities</title>
+
+        <!-- CSS FILES -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/templatemo-leadership-event.css') }}">
+        
+        
+<!--
+
+TemplateMo 575 Leadership Event
+
+https://templatemo.com/tm-575-leadership-event
+
+-->
+    </head>
+    <style>
+        .datetime-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid white;
+            border-radius: 6px;
+            overflow: hidden;
+            color: white;
+            font-weight: 500;
+            width:auto;
+            margin: 1rem auto;
+        }
+    
+        .datetime-part {
+            padding: 0.5rem 1rem;
+            white-space: nowrap;
+        }
+    
+        .divider {
+            width: 2px;
+            background-color: white;
+            height: 100%;
+        }
+    </style>
+    
+    <body>
+
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <a href="{{ url_for('index') }}" class="navbar-brand mx-auto mx-lg-0">
+                    <i class="bi-bullseye brand-logo"></i>
+                    <span class="brand-text">Seize!! <br> Opportunities</span>
+                </a>
+
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="{{ url_for('index') }}">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="{{ url_for('job_search') }}">Job Search</a>
+                        </li>
+
+                        {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link click-scrol" href="{{ url_for('profile') }}">Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scrol" href="{{ url_for('assessment') }}">Assessments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scrol" href="{{ url_for('user_applications') }}">My Applications</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scrol" href="{{ url_for('logout') }}">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link click-scrol" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scrol" href="{{ url_for('register') }}">Register</a>
+                        </li>
+                    {% endif %}
+                    </ul>
+				</div>
+			</div>
+        </nav>
+
+        <main>
+
+            <section class="hero" id="section_1">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-5 col-12 m-auto">
+                            <div class="hero-text">
+
+                                <h1 class="text-white mb-4"><u class="text-info">Seize!!</u> Opportunities...</h1>
+								<small class="text-white mb-4">by CK & JK</small>
+
+                                <!-- <div class="datetime-container"> -->
+                                    <table style="color: white; margin: 2rem auto; border-collapse: collapse; text-align: center; font-size: 1.2rem;">
+                                        <tr>
+                                            <th style="border: 2px solid white; padding: 1rem 2rem; border-radius: 8px; width: 200px;">
+                                                <span id="date-display" style="display: inline-block; width: 100%;"></span>
+                                            </th>
+                                            <th style="border: 2px solid white; padding: 1rem 2rem; border-radius: 8px; width: 150px;">
+                                                <span id="time-display" style="display: inline-block; width: 100%;"></span>
+                                            </th>
+                                        </tr>
+                                        <caption style="color: white; font-size: 10pt;">Time is clicking, Opportunity not gonna stay long!!</caption>
+                                    </table>
+                                                                 
+                                
+
+                                <a href="#section_2" class="custom-link bi-arrow-down arrow-icon"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-wrap">
+                    <video autoplay="" loop="" muted="" class="custom-video" poster="">
+                        <source src="{{ url_for('static', filename='videos/pexels-pavel-danilyuk-8716790.mp4') }}" type="video/mp4">
+
+
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </section>
+
+
+            <section class="highlight">
+                <div class="container">
+                    <div class="row">
+						<h3 align="center" style="color: white">What we offer-</h3>
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <div class="highlight-thumb">
+								
+                                <img src="{{ url_for('static', filename='images/highlight/alexandre-pellaes-6vAjp0pscX0-unsplash.jpg') }}" class="highlight-image img-fluid" alt="Highlight Event">
+
+                                <div class="highlight-info">
+									
+                                    <h3 class="highlight-title">Personalized Career Assessments &nbsp;</h3>
+
+                                    <h2 class="highlight-icon">Understand your skills, interests, and values to make informed career decisions.</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <div class="highlight-thumb">
+                                <img src="{{ url_for('static', filename='images/highlight/miguel-henriques--8atMWER8bI-unsplash.jpg') }}" class="highlight-image img-fluid" alt="Highlight Event">
+
+                                <div class="highlight-info">
+                                    <h3 class="highlight-title">Learning Resources</h3>
+									<h2 class="highlight-icon">Access online courses, webinars, and workshops to enhance your skills.</h2>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <div class="highlight-thumb">
+                                <img src="{{ url_for('static', filename='images/highlight/jakob-dalbjorn-cuKJre3nyYc-unsplash.jpg') }}" class="highlight-image img-fluid" alt="Highlight Image">
+
+                                <div class="highlight-info">
+                                    <h3 class="highlight-title">Networking Opportunities</h3>
+
+                                    <h2 class="highlight-icon">Connect with industry professionals, mentors, and peers to expand your network.</h2>
+                                </div>
+                            </div>
+                        </div>
+						<div  class="col-lg-3 col-md-6 col-12">
+                            <div class="highlight-thumb">
+                                <img src="{{ url_for('static', filename='images/highlight/jakob-dalbjorn-cuKJre3nyYc-unsplash.jpg') }}" class="highlight-image img-fluid" alt="Highlight Image">
+
+                                <div class="highlight-info">
+                                    <h3 class="highlight-title">Job Opportunities</h3>
+
+                                    <h2 class="highlight-icon">Discover job listings tailored to your skills and career aspirations.</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="about section-padding" id="section_2">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-10 col-12">
+                            <h2 class="mb-4">Our <u class="text-info">Story</u></h2>
+                        </div>
+
+                        <div class="col-lg-6 col-12">
+                            <h3 class="mb-3">Career Advancement Interface</h3>
+
+                            <p>A comprehensive platform to help you navigate your career journey with confidence.</p>
+                            <p>Finding a suitable profession after graduation can be challenging. Our platform provides all the necessary tools and resources to help you make informed career decisions and achieve your professional goals.&nbsp;</p>
+                            {% if current_user.is_authenticated %}
+							<a href="{{ url_for('dashboard') }}">Dashboard</a> 
+							{% else %}
+							<a class="custom-btn btn custom-link mt-3" href="{{ url_for('register') }}">Get Started</a>
+							<a class="custom-btn btn custom-link mt-3" href="{{ url_for('login') }}">Login</a>
+							{% endif %}
+                        </div>
+
+                        <div class="col-lg-6 col-12 mt-5 mt-lg-0">
+                            <h4>"We believe every graduate deserves a clear path to success — that's why we built this platform to guide, mentor, and elevate careers."</h4>
+
+                            <div class="avatar-group border-top py-5 mt-5">
+                                <img src="{{ url_for('static', filename='images/avatar/portrait-good-looking-brunette-young-asian-woman.jpg') }}" class="img-fluid avatar-image" alt="">
+
+                                <img src="{{ url_for('static', filename='images/avatar/happy-asian-man-standing-with-arms-crossed-grey-wall.jpg') }}" class="img-fluid avatar-image avatar-image-left" alt="">
+                                
+                                <img src="{{ url_for('static', filename='images/avatar/senior-man-white-sweater-eyeglasses.jpg') }}" class="img-fluid avatar-image avatar-image-left" alt="">
+                                
+                                <img src="{{ url_for('static', filename='images/avatar/pretty-smiling-joyfully-female-with-fair-hair-dressed-casually-looking-with-satisfaction.jpg') }}" class="img-fluid avatar-image avatar-image-left" alt="">
+                                
+                                <p class="d-inline">120+ People are attending with us</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+			<section class="speakers section-padding" id="section_3">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-12">
+                <h2 class="mb-5 text-center">HOW IT <u class="text-info">WORKS?</u></h2>
+
+                <!-- Tab Buttons -->
+                <nav>
+                    <div class="nav nav-tabs align-items-baseline" id="nav-tab" role="tablist">
+                        <button class="nav-link active" id="nav-DayOne-tab" data-bs-toggle="tab" data-bs-target="#nav-DayOne" type="button" role="tab" aria-controls="nav-DayOne" aria-selected="true">
+                            <h3><span>Step One</span><small>Create Your Profile</small></h3>
+                        </button>
+                        <button class="nav-link" id="nav-DayTwo-tab" data-bs-toggle="tab" data-bs-target="#nav-DayTwo" type="button" role="tab" aria-controls="nav-DayTwo" aria-selected="false">
+                            <h3><span>Step Two</span><small>Take Career Assessments</small></h3>
+                        </button>
+                        <button class="nav-link" id="nav-DayThree-tab" data-bs-toggle="tab" data-bs-target="#nav-DayThree" type="button" role="tab" aria-controls="nav-DayThree" aria-selected="false">
+                            <h3><span>Step Three</span><small>Explore Opportunities</small></h3>
+                        </button>
+                        <button class="nav-link" id="nav-DayFour-tab" data-bs-toggle="tab" data-bs-target="#nav-DayFour" type="button" role="tab" aria-controls="nav-DayFour" aria-selected="false">
+                            <h3><span>Step Four</span><small>Wrap Up</small></h3>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Tab Content -->
+                <div class="tab-content mt-5" id="nav-tabContent">
+
+                    <!-- Step One -->
+                    <div class="tab-pane fade show active" id="nav-DayOne" role="tabpanel" aria-labelledby="nav-DayOne-tab">
+                        <div class="row border-bottom pb-5 mb-5">
+                            <div class="col-lg-4 col-12">
+                                <img src="{{ url_for('static', filename='images/schedule/fabian-friedrich-JDUVM9_VaZE-unsplash.jpg') }}" class="schedule-image img-fluid" alt="Step 1 Image">
+                            </div>
+                            <div class="col-lg-8 col-12 mt-3 mt-lg-0">
+                                <h4 class="mb-2">Sign up and complete your profile with your education, skills, and career preferences.</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Two -->
+                    <div class="tab-pane fade" id="nav-DayTwo" role="tabpanel" aria-labelledby="nav-DayTwo-tab">
+                        <div class="row border-bottom pb-5 mb-5">
+                            <div class="col-lg-4 col-12">
+                                <img src="{{ url_for('static', filename='images/schedule/people-smiling-while-conference-room.jpg') }}" class="schedule-image img-fluid" alt="Step 2 Image">
+                            </div>
+                            <div class="col-lg-8 col-12 mt-3 mt-lg-0">
+                                <h4 class="mb-2">Discover your interests and strengths through smart career assessments.</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Three -->
+                    <div class="tab-pane fade" id="nav-DayThree" role="tabpanel" aria-labelledby="nav-DayThree-tab">
+                        <div class="row border-bottom pb-5 mb-5">
+                            <div class="col-lg-4 col-12">
+                                <img src="{{ url_for('static', filename='images/schedule/jason-goodman-bzqU01v-G54-unsplash.jpg') }}" class="schedule-image img-fluid" alt="Step 3 Image">
+                            </div>
+                            <div class="col-lg-8 col-12 mt-3 mt-lg-0">
+                                <h4 class="mb-2">Explore tailored opportunities, connect with mentors, and apply for jobs.</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Four -->
+                    <div class="tab-pane fade" id="nav-DayFour" role="tabpanel" aria-labelledby="nav-DayFour-tab">
+                        <div class="row border-bottom pb-5 mb-5">
+                            <div class="col-lg-4 col-12">
+                                <img src="{{ url_for('static', filename='images/schedule/jeshoots-com-TWRCH-GaKr4-unsplash.jpg') }}" class="schedule-image img-fluid" alt="Step 4 Image">
+                            </div>
+                            <div class="col-lg-8 col-12 mt-3 mt-lg-0">
+                                <h4 class="mb-2">Celebrate your progress, reflect on growth, and continue learning!</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+			
+<div class="speakers-text-info text-center">
+        <h2 class="mb-3">Success <u class="text-info">Stories</u></h2>
+        <p class="mb-0">Hear how real users transformed their careers through personalized guidance, mentorship, and powerful tools on our platform.</p>
+    </div>
+						
+<div class="col-lg-12 col-12">
+	
+    
+    <div class="row">
+        <!-- Speaker 1 -->
+        <div class="col-lg-3 col-md-6 col-12">
+            <div class="speakers-thumb speakers-thumb-small">
+                <img src="{{ url_for('static', filename='images/avatar/portrait-good-looking-brunette-young-asian-woman.jpg') }}" class="img-fluid speakers-image" alt="Janhavi Kulkarni">
+
+                <div class="speakers-info">
+                    <h5 class="speakers-title mb-0">Janhavi Kulkarni</h5>
+                    <p class="speakers-text mb-0">Data Scientist</p>
+                    <p class="mt-2 small fst-italic">"The career assessments helped me identify my strengths in programming. After completing the recommended courses, I landed my dream job at a tech startup."</p>
+                    <ul class="social-icon">
+                        <li><a href="#" class="social-icon-link bi-facebook"></a></li>
+                        <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speaker 2 -->
+        <div class="col-lg-3 col-md-6 col-12">
+            <div class="speakers-thumb speakers-thumb-small">
+                <img src="{{ url_for('static', filename='images/avatar/senior-man-white-sweater-eyeglasses.jpg') }}" class="img-fluid speakers-image" alt="Chaitali Kulkarni">
+
+                <div class="speakers-info">
+                    <h5 class="speakers-title mb-0">Chaitali Kulkarni</h5>
+                    <p class="speakers-text mb-0">Project Manager</p>
+                    <p class="mt-2 small fst-italic">"The networking opportunities on this platform were invaluable. I connected with industry professionals who mentored me and eventually referred me to my current position."</p>
+                    <ul class="social-icon">
+                        <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+                        <li><a href="#" class="social-icon-link bi-whatsapp"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speaker 3 -->
+        <div class="col-lg-3 col-md-6 col-12">
+            <div class="speakers-thumb speakers-thumb-small">
+                <img src="{{ url_for('static', filename='images/avatar/pretty-smiling-joyfully-female-with-fair-hair-dressed-casually-looking-with-satisfaction.jpg') }}" class="img-fluid speakers-image" alt="Divyesh Joshi">
+
+                <div class="speakers-info">
+                    <h5 class="speakers-title mb-0">Divyesh Joshi</h5>
+                    <p class="speakers-text mb-0">Financial Analyst</p>
+                    <p class="mt-2 small fst-italic">"The learning resources helped me develop the specific skills I needed to transition into finance from a completely different field. The career guidance was spot on."</p>
+                    <ul class="social-icon">
+                        <li><a href="#" class="social-icon-link bi-facebook"></a></li>
+                        <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+                        <li><a href="#" class="social-icon-link bi-whatsapp"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speaker 4 -->
+        <div class="col-lg-3 col-md-6 col-12">
+            <div class="speakers-thumb speakers-thumb-small">
+                <img src="{{ url_for('static', filename='images/avatar/indoor-shot-beautiful-happy-african-american-woman-smiling-cheerfully-keeping-her-arms-folded-relaxing-indoors-after-morning-lectures-university.jpg') }}" class="img-fluid speakers-image" alt="Rohit Khadke">
+
+                <div class="speakers-info">
+                    <h5 class="speakers-title mb-0">Rohit Khadke</h5>
+                    <p class="speakers-text mb-0">DevOps Developer</p>
+                    <p class="mt-2 small fst-italic">"The platform’s tools made my transition into DevOps seamless. The structured learning path and mentorship gave me the edge I needed."</p>
+                    <ul class="social-icon">
+                        <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+                        <li><a href="#" class="social-icon-link bi-whatsapp"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+   
+
+            <section class="schedule" id="section_4">
+                <div class="container">
+                  
+						  <hr>
+						  <hr>
+				</div>
+            </section>
+
+            <section class="call-to-action section-padding">
+                <div class="container">
+                    <div class="row align-items-center">
+
+                        <div class="col-lg-7 col-12">
+                            <h2 class="text-white mb-4">Ready to Take the <u class="text-info">Next Step in Your Career?</u></h2>
+ 
+                            <p class="text-white">Join thousands of professionals who have advanced their careers with our platform.</p>
+                        </div>
+
+                        <div class="col-lg-3 col-12 ms-lg-auto mt-4 mt-lg-0">
+                            <a href="#section_2" class="custom-btn btn">Register Today</a>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="venue section-padding" id="section_6">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-12 col-12">
+                            <h2 class="mb-5">Here you go <u class="text-info">Venue</u></h2>
+                        </div>
+
+                        <div class="col-lg-6 col-12">
+                            <iframe class="google-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.7249227112316!2d73.78290117465477!3d18.63143836577928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9b732959ec7%3A0xc0954500863dfce5!2sYashaswi%20IIMS%20MBA%20%2CMCA%20%2C%20BBA%20%2C%20BCA%20College!5e0!3m2!1sen!2sin!4v1744224663562!5m2!1sen!2sin" width="100%" height="371.59" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <!-- <iframe src="" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+                        <div class="col-lg-6 col-12 mt-5 mt-lg-0">
+                            <div class="venue-thumb bg-white shadow-lg">
+                                
+                                <div class="venue-info-title">
+                                    <h2 class="text-white mb-0">Yashaswi IIMS MBA, MCA, BBA, BCA College</h2>
+                                </div>
+
+                                <div class="venue-info-body">
+                                    <h4 class="d-flex">
+                                        <i class="bi-geo-alt me-2"></i> 
+                                        <span>S.No. 169, Yashaswi Bhavan, 1/A, opposite Elpro International, Chinchwad Gaon, Pune, Maharashtra -411033</span>
+                                    </h4>
+
+                                    <h5 class="mt-4 mb-3">
+                                        <a href="mailto:https://iims.ac.in/">
+                                            <i class="bi-envelope me-2"></i>
+                                            https://iims.ac.in/
+                                        </a>
+                                    </h5>
+
+                                    <h5 class="mb-0">
+                                        <a href="tel: 07350014512">
+                                            <i class="bi-telephone me-2"></i>
+                                            07350014512
+                                        </a>
+                                    </h5>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact section-padding" id="section_7">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-8 col-12 mx-auto">
+                            <form class="custom-form contact-form bg-white shadow-lg" action="" method="post" role="form">
+                                <h2>Please Say Hi</h2>
+
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-4 col-12">                                    
+                                        <input type="text" name="name" id="name" class="form-control" placeholder="Name" required="">
+                                    </div>
+
+                                    <div class="col-lg-4 col-md-4 col-12">         
+                                        <input type="email" name="email" id="email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="Email" required="">
+                                    </div>
+
+                                    <div class="col-lg-4 col-md-4 col-12">                                    
+                                        <input type="text" name="subject" id="subject" class="form-control" placeholder="Subject">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="5" id="message" name="message" placeholder="Message"></textarea>
+
+                                        <button type="submit" class="form-control">Submit</button>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-12 col-12 border-bottom pb-5 mb-5">
+                        <div class="d-flex">
+                            <a href="index.html" class="navbar-brand">
+                                <i class="bi-bullseye brand-logo"></i>
+                                <span class="brand-text">Seize!! <br>Opportunities </span>
+                            </a>
+
+                            <ul class="social-icon ms-auto">
+                              <li><a href="#" class="social-icon-link bi-facebook"></a></li>
+
+                                <li><a href="#" class="social-icon-link bi-instagram"></a></li>
+
+                                <li><a href="#" class="social-icon-link bi-whatsapp"></a></li>
+
+                                <li><a href="#" class="social-icon-link bi-youtube"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 col-12">
+                        <ul class="footer-menu d-flex flex-wrap">
+                            <li class="footer-menu-item"><a href="#" class="footer-menu-link">Our Story</a></li>
+
+                            <li class="footer-menu-item"><a href="{{ url_for('privacy') }}" class="footer-menu-link">Privacy Policy</a></li>
+
+                            <li class="footer-menu-item"><a href="{{ url_for('terms') }}" class="footer-menu-link">Terms of Service</a></li>
+
+                            <li class="footer-menu-item"><a href="#" class="footer-menu-link">Contact</a></li>
+                        </ul>
+                    </div>
+
+                        
+                    <div class="col-lg-5 col-12 ms-lg-auto">
+                        <div class="copyright-text-wrap d-flex align-items-center">
+                            <p class="copyright-text ms-lg-auto me-4 mb-0">Copyright © 2025 Career Advancement Interface 
+                            
+                            <br>All Rights Reserved. 
+          
+          					<br><br>Design: <a title="CSS Templates" rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
+
+                            <a href="#section_1" class="bi-arrow-up arrow-icon custom-link"></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/jquery.sticky.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/click-scroll.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+        <script>
+            function updateDateTime() {
+                const now = new Date();
+        
+                const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+                const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+        
+                const dateStr = now.toLocaleDateString(undefined, dateOptions);
+                const timeStr = now.toLocaleTimeString(undefined, timeOptions);
+        
+                document.getElementById("date-display").textContent = dateStr;
+                document.getElementById("time-display").textContent = timeStr;
+            }
+        
+            // Initial call + update every second
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+        </script>
+        
+        
+
+    </body>
+</html>   
